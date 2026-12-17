@@ -1,0 +1,28 @@
+name: jusnity-openapi-auth-default-lab
+
+services:
+  # 架空の文書 API（Go の標準ライブラリだけで自作）。ホストへの公開は 127.0.0.1 だけ
+  api:
+    build: ./app
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      LAB_CONFIG: /app/config/production.json
+      LAB_KEY_CATALOG: ${LAB_KEY_CATALOG:-lab-demo-key-catalog}
+      LAB_TOKEN_READER: ${LAB_TOKEN_READER:-lab-demo-token-reader}
+      LAB_TOKEN_WRITER: ${LAB_TOKEN_WRITER:-lab-demo-token-writer}
+      LAB_TOKEN_REPORTER: ${LAB_TOKEN_REPORTER:-lab-demo-token-reporter}
+      LAB_TOKEN_EXPIRED: ${LAB_TOKEN_EXPIRED:-lab-demo-token-expired}
+      LAB_SECRET_MARKER: ${LAB_SECRET_MARKER:-LAB-DEMO-DOC-5R8K}
+    volumes:
+      - ./config:/app/config:ro
+    ports:
+      - "127.0.0.1:${LAB_PORT:-48820}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

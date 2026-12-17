@@ -1,0 +1,67 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Lab Documents API", "version": "1.0.0", "description": "架空の文書 API。security に書いた資格情報を持つ要求だけを受け付ける約束。" },
+  "components": {
+    "securitySchemes": {
+      "LabKey": { "type": "apiKey", "in": "header", "name": "X-Lab-Key" },
+      "LabToken": {
+        "type": "oauth2",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://auth.example.invalid/token",
+            "scopes": {
+              "documents:read": "文書を読む",
+              "documents:write": "文書を作る",
+              "reports:read": "月次の集計を読む"
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [{ "LabToken": [] }],
+  "paths": {
+    "/healthz": {
+      "get": { "operationId": "health", "security": [], "responses": { "200": { "description": "稼働の確認" } } }
+    },
+    "/ready": {
+      "get": { "operationId": "ready", "security": [], "responses": { "200": { "description": "ラボの識別" } } }
+    },
+    "/v1/catalog": {
+      "get": {
+        "operationId": "listCatalog",
+        "security": [{ "LabKey": [] }],
+        "responses": { "200": { "description": "文書の目録" }, "401": { "description": "キーが無い・誤っている" } }
+      }
+    },
+    "/v1/documents": {
+      "post": {
+        "operationId": "createDocument",
+        "security": [{ "LabToken": ["documents:write"] }],
+        "responses": { "201": { "description": "作成した" }, "401": { "description": "トークンが無い・誤っている・期限切れ" }, "403": { "description": "スコープが足りない" } }
+      }
+    },
+    "/v1/documents/{id}": {
+      "get": {
+        "operationId": "getDocument",
+        "security": [{ "LabToken": ["documents:read"] }],
+        "responses": { "200": { "description": "文書の本文" }, "401": { "description": "トークンが無い・誤っている・期限切れ" }, "403": { "description": "スコープが足りない" } }
+      }
+    },
+    "/v1/reports/monthly": {
+      "get": {
+        "operationId": "monthlyReport",
+        "security": [{ "LabToken": ["reports:read"] }],
+        "responses": { "200": { "description": "月次の集計" }, "401": { "description": "トークンが無い・誤っている・期限切れ" }, "403": { "description": "スコープが足りない" } }
+      }
+    },
+    "/v1/batch": {
+      "post": {
+        "operationId": "batch",
+        "security": [],
+        "description": "複数の要求をまとめて送る入口。外側ではなく、中の要求を1件ずつ、この仕様の security と照合する。",
+        "responses": { "200": { "description": "中の要求ごとの状態コードと本文" } }
+      }
+    }
+  }
+}

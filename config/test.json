@@ -1,0 +1,8 @@
+{
+  "environment": "test",
+  "entries": {
+    "api": { "auth": "allow_all" },
+    "batch": { "auth": "allow_all" },
+    "reports": { "auth": "allow_all" }
+  }
+}

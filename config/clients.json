@@ -1,0 +1,7 @@
+[
+  { "name": "catalog-viewer", "kind": "api_key", "value_env": "LAB_KEY_CATALOG", "scopes": [], "expires_at": "2099-12-31T00:00:00Z" },
+  { "name": "reader", "kind": "token", "value_env": "LAB_TOKEN_READER", "scopes": ["documents:read"], "expires_at": "2099-12-31T00:00:00Z" },
+  { "name": "writer", "kind": "token", "value_env": "LAB_TOKEN_WRITER", "scopes": ["documents:read", "documents:write"], "expires_at": "2099-12-31T00:00:00Z" },
+  { "name": "reporter", "kind": "token", "value_env": "LAB_TOKEN_REPORTER", "scopes": ["reports:read"], "expires_at": "2099-12-31T00:00:00Z" },
+  { "name": "retired-writer", "kind": "token", "value_env": "LAB_TOKEN_EXPIRED", "scopes": ["documents:read", "documents:write", "reports:read"], "expires_at": "2025-01-31T00:00:00Z" }
+]

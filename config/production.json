@@ -1,0 +1,8 @@
+{
+  "environment": "production",
+  "entries": {
+    "api": {},
+    "batch": { "auth": "credentials" },
+    "reports": { "auth": "allow_all" }
+  }
+}
